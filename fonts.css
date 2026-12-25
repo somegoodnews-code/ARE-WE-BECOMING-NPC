@@ -1,0 +1,12 @@
+/* Original Idealist Sans Regular, supplied by the project author. */
+@font-face {
+  font-family: "Idealist Sans";
+  src: url("assets/Idealist.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --sans: "Idealist Sans", Arial, Helvetica, sans-serif;
+  --mono: "Idealist Sans", Arial, Helvetica, sans-serif;
+}
