@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const config = window.NPC_CONFIG || {};
+  const goal = name => window.NPC_ANALYTICS?.goal(name);
   const toast = document.querySelector('#toast'); let timeout;
   function notify(message) {
     if (!toast) return;
@@ -19,9 +20,11 @@
     let ok = false; try { ok = document.execCommand('copy'); } catch {} field.remove(); return ok;
   }
   function guide() {
+    goal('guide_download');
     download('NPC-checklist.txt', 'ARE WE BECOMING NPC? — Памятка цифровой самостоятельности\n\n1. ВНИМАНИЕ: отключи автопроигрывание, заранее определи цель и время сеанса.\n2. ВЫБОР: проверь общую стоимость, условия подписки, возможность отмены. Не спеши из-за таймеров.\n3. СОГЛАСИЕ: проверь заранее отмеченные разрешения и откажись от необязательного сбора данных.\n4. Сделай паузу перед любым решением, которое отличается от твоей первоначальной цели.\n\nИсточник: OECD, Dark commercial patterns (2022), https://doi.org/10.1787/44f5e846-en\n');
   }
   async function share() {
+    goal('share_click');
     if (!config.projectUrl && location.protocol === 'file:') {notify('Ссылкой можно поделиться после публикации сайта.'); return;}
     const url = config.projectUrl || new URL('index.html', location.href).href;
     try { if (navigator.share) {await navigator.share({title:'ARE WE BECOMING NPC?',text:'Образовательная игра о цифровой самостоятельности',url}); return;} } catch(e) {if(e.name === 'AbortError')return;}
@@ -42,6 +45,7 @@
     let kind = 'workshop';
     document.querySelectorAll('[data-open-inquiry]').forEach(b=>b.addEventListener('click',()=>{
       kind = b.hasAttribute('data-partner') ? 'partner' : 'workshop';
+      goal(kind+'_open');
       document.querySelector('#inquiry-title').textContent = kind === 'partner' ? 'Предложить сотрудничество' : 'Запросить практикум';
       form.reset(); result.hidden = true; document.querySelector('#inquiry-status').textContent='';
       document.querySelector('#inquiry-note').textContent = config.contactEmail ? 'Подготовь письмо и открой почтовое приложение, чтобы отправить его команде.' : 'Заполни данные для подготовки письма. Адрес команды ещё не настроен: запрос можно скопировать или скачать.';
@@ -57,6 +61,7 @@
       if(config.contactEmail) mail.href='mailto:'+config.contactEmail+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(output.value);
       result.scrollIntoView({block:'nearest',behavior:'smooth'});
       document.querySelector('#inquiry-status').textContent='Запрос подготовлен. Он ещё не отправлен.';
+      goal(kind+'_request');
     });
     document.querySelector('[data-copy-inquiry]').addEventListener('click',async()=>{document.querySelector('#inquiry-status').textContent=await copy(output.value)?'Текст скопирован.':'Выделите и скопируйте текст вручную.';});
     document.querySelector('[data-save-inquiry]').addEventListener('click',()=>download('NPC-inquiry.txt',output.value));

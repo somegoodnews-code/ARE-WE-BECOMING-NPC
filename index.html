@@ -6,7 +6,7 @@
 <title>ARE WE BECOMING NPC? — цифровая самостоятельность</title>
 <meta name="description" content="Интерактивная игра о том, как цифровые интерфейсы влияют на наши решения.">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="fonts.css">
-<script defer src="config.js"></script><script defer src="script.js"></script>
+<script defer src="config.js"></script><script defer src="analytics.js"></script><script defer src="script.js"></script>
 </head>
 <body>
 <a class="skip" href="#about">К содержанию</a>
@@ -81,7 +81,7 @@
   </div>
 </section>
 </main>
-<footer class="footer"><div class="wrap footer-grid"><a href="#home"><img src="assets/logo.png" alt="ARE WE BECOMING NPC?"></a><p>Авторский социально-образовательный проект.<br>2026 / цифровая самостоятельность.</p><a href="#home">НАВЕРХ ↑</a></div></footer>
+<footer class="footer"><div class="wrap footer-grid"><a href="#home"><img src="assets/logo.png" alt="ARE WE BECOMING NPC?"></a><p>Авторский социально-образовательный проект.<br>2026 / цифровая самостоятельность.</p><div class="footer-controls"><button type="button" data-analytics-settings>Настройки статистики</button><a href="#home">НАВЕРХ ↑</a></div></div></footer>
 <dialog id="inquiry-dialog" class="inquiry"><form id="inquiry-form"><div class="dialog-head"><h2 id="inquiry-title">Запросить практикум</h2><button class="close" type="button" data-close-dialog aria-label="Закрыть">×</button></div><p id="inquiry-note">Заполни данные для подготовки письма. Форма не передаёт данные автоматически.</p><label>Организация<input name="organisation" required placeholder="Название организации"></label><label>Контакт для ответа<input name="contact" required placeholder="Email или Telegram"></label><label>Комментарий<textarea name="message" rows="3" placeholder="Например, предполагаемая дата, формат, число участников"></textarea></label><button class="btn btn-black" type="submit" id="inquiry-submit">ПОДГОТОВИТЬ ЗАПРОС ↗</button><div id="inquiry-result" hidden><label>Готовый текст<textarea id="inquiry-text" rows="7" readonly></textarea></label><div class="dialog-actions"><button type="button" class="btn btn-black" data-copy-inquiry>СКОПИРОВАТЬ</button><button type="button" class="btn btn-outline" data-save-inquiry>СКАЧАТЬ</button><a class="btn btn-outline" id="inquiry-email" hidden>ОТКРЫТЬ ПОЧТУ</a></div><p id="inquiry-status" role="status"></p></div></form></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 </body></html>

@@ -52,7 +52,7 @@ function reset(){
  messages.innerHTML='';story.innerHTML='';scrollBox.scrollTop=0;
  document.body.classList.remove('role-shift');render(false);
 }
-function advance(stage){state.stage=stage;state.step++;render(true);}
+function advance(stage){if(state.stage==='intro'&&stage==='welcome')window.NPC_ANALYTICS?.goal('game_start');state.stage=stage;state.step++;render(true);}
 function updatePanel(){
  const pressure=100-state.autonomy;
  $('#pressure-val').value=pressure;$('#pressure-val').textContent=pressure;
@@ -147,12 +147,13 @@ function finishFocus(){
 }
 function score(answers,list){return answers.reduce((sum,value,i)=>sum+(value===list[i].correct?1:0),0);}
 function showResult(){
+ if(!state.record)window.NPC_ANALYTICS?.goal('game_complete');
  const before=score(state.pre,pre),after=score(state.post,post),delta=after-before;
  const message=delta>0?'В итоговых заданиях правильных ответов стало больше.':delta===0?'Количество правильных ответов не изменилось. Разбери задания, чтобы закрепить материал.':'В итоговых заданиях правильных ответов меньше. Это возможность разобраться в механизмах ещё раз.';
  state.record={pressure:100-state.autonomy,completedAt:new Date().toISOString(),durationSeconds:Math.round((Date.now()-state.startedAt)/1000),before,after,preAnswers:state.pre,postAnswers:state.post,scenarioChoices:state.choices};
  const detail=post.map((q,i)=>'<div><b>'+['Внимание','Выбор','Согласие'][i]+' — '+(state.post[i]===q.correct?'верно':'разбор ошибки')+'</b>'+esc(q.explain)+'</div>').join('');
  card('SYSTEM / SESSION COMPLETE','Верни контроль.',message,'','<div class="results-grid"><div class="result-cell"><span>ДО ИГРЫ</span><strong>'+before+'/3</strong></div><div class="result-cell"><span>ПОСЛЕ ИГРЫ</span><strong>'+after+'/3</strong></div></div><p class="result-note">Это сравнение двух коротких наборов учебных заданий, а не диагностика личности или доказательство изменения поведения.</p><div class="result-detail">'+detail+'</div><div class="result-actions"><button class="btn btn-black" id="guide">ПАМЯТКА ↓</button><button class="btn btn-outline" id="result-download">СКАЧАТЬ РЕЗУЛЬТАТ ↓</button><button class="btn btn-outline" id="share-result">ПОДЕЛИТЬСЯ</button></div><p class="result-note">Результаты не отправляются на сервер. При желании скачай обезличенный файл и передай его команде исследования.</p>');
- $('#guide').addEventListener('click',util.guide);$('#result-download').addEventListener('click',()=>util.download('NPC-result.json',JSON.stringify(state.record,null,2),'application/json'));$('#share-result').addEventListener('click',util.share);
+ $('#guide').addEventListener('click',util.guide);$('#result-download').addEventListener('click',()=>{window.NPC_ANALYTICS?.goal('result_download');util.download('NPC-result.json',JSON.stringify(state.record,null,2),'application/json');});$('#share-result').addEventListener('click',util.share);
  buttons([{text:'Вернуться на сайт',action:()=>{location.href='index.html';}},{text:'Узнать о практикуме',action:()=>{location.href='index.html#workshop';}}]);
 }
 $('#restart').addEventListener('click',()=>{if(state.stage==='intro'||state.stage==='result'||confirm('Начать заново? Текущее прохождение будет сброшено.')){reset();finishFocus();}});
