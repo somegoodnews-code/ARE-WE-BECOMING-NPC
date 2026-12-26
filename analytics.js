@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const ID=115767651, KEY='npc.analytics.v1', OFF='disableYaCounter'+ID;
+  const ID=115767651, KEY='npc.analytics.v2', OFF='disableYaCounter'+ID;
   let consent=null, initialized=false;
   try {const saved=localStorage.getItem(KEY);if(saved==='yes'||saved==='no')consent=saved;} catch {}
   window[OFF]=consent!=='yes';
@@ -22,7 +22,7 @@
   }};
   const box=document.createElement('section');
   box.id='analytics-notice';box.className='analytics-notice';box.setAttribute('aria-label','Настройки статистики');box.hidden=true;
-  box.innerHTML='<div><p><strong>Статистика проекта</strong></p><p>Разрешить Яндекс Метрике считать посещения и действия на сайте? Запись экрана и содержимое форм не собираются. Игра доступна в любом случае. <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Политика Яндекса ↗</a></p></div><div class="analytics-actions"><button type="button" data-choice="no">Отказаться</button><button type="button" data-choice="yes">Разрешить</button></div>';
+  box.innerHTML='<div><p><strong>Статистика проекта</strong></p><p>Если тебе уже 18 лет, можешь разрешить Яндекс Метрике считать посещения и общие действия на сайте. Не отправляем ответы и игровые результаты; Вебвизор отключён. Если тебе меньше 18 или ты не хочешь делиться статистикой — откажись. Игра доступна в любом случае. <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Политика Яндекса ↗</a></p></div><div class="analytics-actions"><button type="button" data-choice="no">Отказаться</button><button type="button" data-choice="yes">Мне 18+, разрешить</button></div>';
   document.body.append(box);
   const close=()=>{box.hidden=true;};
   function choose(value){

@@ -1,41 +1,48 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f0f0ea"><title>SYSTEM ERROR — ARE WE BECOMING NPC?</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="fonts.css"><script defer src="config.js"></script><script defer src="analytics.js"></script><script defer src="script.js"></script><script defer src="game.js"></script></head>
-<body class="game-page dialog-mode clean-dialog chat-mode">
-<header class="game-header"><a href="index.html" class="game-brand" aria-label="На главную"><img src="assets/logo.png" alt="ARE WE BECOMING NPC?"></a><div class="game-header-right"><button class="plain analytics-settings" type="button" data-analytics-settings aria-label="Настройки статистики">Статистика</button><button class="plain" id="restart" type="button">Заново</button><a class="exit-game" href="index.html">Выйти</a></div></header>
-<main class="game-layout">
-  <aside class="game-panel" aria-label="Состояние симуляции">
-    
-    <div class="pressure">
-      <div class="pressure-reading"><p class="pressure-label" id="pressure-label">Давление системы</p><div class="pressure-value"><output id="pressure-val">50</output><span>/100</span></div></div>
-      <div class="pressure-dial" id="pressure-dial" role="meter" aria-labelledby="pressure-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-        <svg viewBox="0 0 220 145" aria-hidden="true">
-          <path d="M22 116 A88 88 0 0 1 36 68" fill="none" stroke="#39DD10" stroke-width="14"/>
-          <path d="M39 64 A88 88 0 0 1 109 28" fill="none" stroke="#39DD10" stroke-width="14"/>
-          <path d="M115 28 A88 88 0 0 1 182 66" fill="none" stroke="#F2FF00" stroke-width="14"/>
-          <path d="M185 70 A88 88 0 0 1 198 116" fill="none" stroke="#FF1212" stroke-width="14"/>
-          <g id="pressure-needle" class="pressure-needle" transform="rotate(0 110 116)">
-            <path d="M110 35 L115 115 Q110 123 105 115 Z" fill="#f7f7f4"/>
-          </g>
-          <circle cx="110" cy="116" r="7" fill="#f7f7f4"/>
-          <text x="15" y="139" font-size="12" font-family="Idealist Sans, Arial, sans-serif" fill="#b1b1b1">0</text>
-          <text x="185" y="139" font-size="12" font-family="Idealist Sans, Arial, sans-serif" fill="#b1b1b1">100</text>
-        </svg>
-      </div>
-      <p id="role-label" class="role-label">Оператор</p>
-      
-    </div>
-    
-    <p class="panel-note">Условная метрика симуляции.</p>
-  </aside>
-  <div class="game-main" id="chat-scroll" tabindex="0" aria-label="История диалога">
-    <div class="chat-thread">
-      <div class="game-progress" title="Прогресс прохождения"><div class="progress-track" role="progressbar" aria-label="Прогресс прохождения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div></div>
-      <div id="messages" class="chat-history" aria-label="Предыдущие сообщения"></div>
-      <section id="story" class="story" aria-live="polite"></section>
-      <div id="choices" class="choices" aria-label="Варианты ответа"></div>
-    </div>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151515">
+<title>SYSTEM ERROR — ARE WE BECOMING NPC?</title>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="game-v2.css">
+<script defer src="config.js"></script><script defer src="analytics.js"></script><script defer src="script.js"></script><script defer src="game.js"></script>
+</head>
+<body class="npc-game">
+<header class="topbar">
+  <a href="index.html" class="brand" aria-label="На главную"><img src="assets/logo.png" alt="ARE WE BECOMING NPC?"></a>
+  <span class="game-name">SYSTEM ERROR</span>
+  <nav aria-label="Управление игрой"><button type="button" class="top-link" data-analytics-settings>Статистика</button><button type="button" id="restart" class="top-link">Заново</button><a href="index.html" class="top-link">Выйти ↗</a></nav>
+</header>
+<section class="instrument" aria-label="Игровые показатели">
+  <div class="instrument-role"><span id="role">СТАЖЁР</span><strong id="chapter">ПОДКЛЮЧЕНИЕ</strong></div>
+  <div class="metric" id="retention-metric">
+    <div class="metric-line"><label for="retention-bar">Удержание</label><output id="retention-value">60%</output></div>
+    <div id="retention-bar" class="meter" role="meter" aria-label="Условное удержание" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="width:60%"></span></div>
   </div>
+  <div class="metric" id="resource-metric">
+    <div class="metric-line"><label for="resource-bar">Ресурс Марка</label><output id="resource-value">100%</output></div>
+    <div id="resource-bar" class="meter resource-meter" role="meter" aria-label="Условный ресурс Марка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span style="width:100%"></span></div>
+  </div>
+  <div id="final-metric" class="final-metric" hidden><span>Настройки найдены</span><span id="challenge-clock" hidden></span><strong id="found-count">0 / 6</strong></div>
+</section>
+<main class="workspace">
+  <aside class="device-panel" aria-label="Экран телефона">
+    <div class="device-label"><span id="device-label">ТЕЛЕФОН МАРКА</span><span class="live-dot" aria-hidden="true"></span></div>
+    <div class="phone">
+      <div class="phone-top"><span id="phone-time">20:15</span><span class="phone-camera" aria-hidden="true"></span><span aria-hidden="true">▮▮▮ ▰</span></div>
+      <div id="phone-screen" class="phone-screen"></div>
+      <div class="phone-home" aria-hidden="true"></div>
+    </div>
+    <div id="phone-caption" class="phone-caption">Марк · 16 лет</div>
+  </aside>
+  <section class="conversation" id="chat-scroll" tabindex="0" aria-label="Диалог с системой">
+    <div class="thread">
+      <div id="messages" class="history"></div>
+      <section id="story" class="active-turn" aria-live="polite"></section>
+      <div id="choices" class="choice-list" aria-label="Варианты ответа"></div>
+    </div>
+  </section>
 </main>
 <div id="toast" class="toast" role="status" hidden></div>
+<noscript><p class="noscript">Для игры необходимо включить JavaScript.</p></noscript>
 </body></html>
